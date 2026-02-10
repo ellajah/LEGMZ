@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempSense - Advanced Temperature Monitoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <!-- Navigation -->
+    <nav id="mainNav">
+        <div class="logo">TEMPSENSE</div>
+        <div class="nav-links" id="navLinks">
+            <a onclick="showPage('landing')">Home</a>
+            <a onclick="showPage('user-login')">User Login</a>
+            <a onclick="showPage('admin-login')">Admin Login</a>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div id="landing" class="page active">
+        <div class="hero">
+            <h1>TempSense</h1>
+            <p>Advanced temperature monitoring solutions for precision and reliability. Real-time data, intelligent alerts, and seamless integration.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="showPage('user-register')">Get Started</button>
+                <button class="btn btn-secondary" onclick="showPage('user-login')">Sign In</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>Real-Time Monitoring</h3>
+                <p>Track temperature changes instantly with our advanced sensor technology. Get accurate readings down to 0.1°C precision.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Smart Alerts</h3>
+                <p>Receive instant notifications when temperatures exceed your defined thresholds. Never miss a critical event.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Cloud Integration</h3>
+                <p>Access your data anywhere, anytime. Seamlessly sync across all your devices with enterprise-grade security.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Analytics Dashboard</h3>
+                <p>Visualize trends, generate reports, and gain insights with our powerful analytics tools.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Registration -->
+    <div id="user-register" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2>Create Account</h2>
+                <div id="register-alert"></div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" id="reg-company" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="reg-password" required minlength="6">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="handleUserRegister()">Register</button>
+                </form>
+                <div class="auth-switch">
+                    Already have an account? <a onclick="showPage('user-login')">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Login -->
+    <div id="user-login" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2>User Login</h2>
+                <div id="login-alert"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="handleUserLogin()">Sign In</button>
+                </form>
+                <div class="auth-switch">
+                    Don't have an account? <a onclick="showPage('user-register')">Register</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="admin-login" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2>Admin Login</h2>
+                <div id="admin-login-alert"></div>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label>Admin Email</label>
+                        <input type="email" id="admin-email" required value="admin@tempsense.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="admin-password" required value="admin123">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="handleAdminLogin()">Admin Sign In</button>
+                </form>
+                <div class="auth-switch" style="margin-top: 1rem; font-size: 0.9rem;">
+                    <em>Default: admin@tempsense.com / admin123</em>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="user-dashboard" class="page">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1>User Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-badge" id="user-name-display"></div>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div id="user-dashboard-alert"></div>
+
+            <!-- Order Form -->
+            <div class="order-form">
+                <h2>Place New Order</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>Product</label>
+                        <select id="order-product" required>
+                            <option value="">Select Product</option>
+                            <option value="TempSense Pro">TempSense Pro</option>
+                            <option value="TempSense Enterprise">TempSense Enterprise</option>
+                            <option value="TempSense Industrial">TempSense Industrial</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="order-quantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Notes</label>
+                        <input type="text" id="order-notes" placeholder="Optional delivery notes">
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="handlePlaceOrder()">Submit Order</button>
+                </form>
+            </div>
+
+            <!-- User Orders -->
+            <div class="table-container">
+                <h2>My Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-orders-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="page">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-badge">Admin</div>
+                    <button class="btn btn-secondary" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Pending Registrations</h3>
+                    <div class="value" id="stat-pending-users">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Orders</h3>
+                    <div class="value" id="stat-pending-orders">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <div class="value" id="stat-total-users">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Orders</h3>
+                    <div class="value" id="stat-total-orders">0</div>
+                </div>
+            </div>
+
+            <!-- Pending User Registrations -->
+            <div class="table-container">
+                <h2>Pending User Registrations</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Company</th>
+                            <th>Registration Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-users-table"></tbody>
+                </table>
+            </div>
+
+            <!-- Pending Orders -->
+            <div class="table-container">
+                <h2>Pending Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-orders-table"></tbody>
+                </table>
+            </div>
+
+            <!-- All Users -->
+            <div class="table-container">
+                <h2>All Users</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                            <th>Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-users-table"></tbody>
+                </table>
+            </div>
+
+            <!-- All Orders -->
+            <div class="table-container">
+                <h2>All Orders</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>User</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="all-orders-table"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script-updated.js"></script>
+</body>
+</html>
